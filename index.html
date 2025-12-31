@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Password Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Generate a <br> <span>Random Password</span></h1>
+    <div class="controls">
+      <label for="lengthInput">Length:</label>
+      <input type="range" id="lengthInput" min="4" max="32" value="16">
+      <input type="number" id="lengthNumber" min="4" max="32" value="16">
+    </div>
+    <div class="display">
+      <input type="text" id="password" placeholder="password">
+      <img src="images/copy.png" alt="">
+    </div>
+    <button ><img src="images/generate.png" alt="Generate icon"> Generate Password</button>
+  </div>
+  <script>
+    const passwordBox = document.getElementById("password");
+    const lengthInput = document.getElementById("lengthInput");
+    const lengthNumber = document.getElementById("lengthNumber");
+
+    const upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lowerCase = "abcdefghijklmnopqrstuvwxyz";
+    const numbers = "0123456789";
+    const symbols = "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+
+    function generatePassword() {
+      const chosenLength = parseInt(lengthInput.value, 10) || parseInt(lengthNumber.value, 10) || 16;
+      let allCharacters = upperCase + lowerCase + numbers + symbols;
+      let password = "";
+
+      for (let i = 0; i < chosenLength; i++) {
+        let randomIndex = Math.floor(Math.random() * allCharacters.length);
+        password += allCharacters[randomIndex];
+      }
+
+      passwordBox.value = password;
+    }
+    document.querySelector("button").addEventListener("click", generatePassword);
+
+    // sync range and number inputs
+    lengthInput.addEventListener('input', () => {
+      lengthNumber.value = lengthInput.value;
+    });
+    lengthNumber.addEventListener('input', () => {
+      let v = parseInt(lengthNumber.value, 10);
+      if (isNaN(v)) return;
+      if (v < 4) v = 4;
+      if (v > 32) v = 32;
+      lengthNumber.value = v;
+      lengthInput.value = v;
+    });
+
+    function copyPassword() {
+      passwordBox.select();
+      document.execCommand("copy");
+      alert("Password copied to clipboard!");
+    }
+    document.querySelector(".display img").addEventListener("click", copyPassword);
+  </script>
+</body>
+</html>
